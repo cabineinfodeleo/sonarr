@@ -1,12 +1,12 @@
 import React, { useMemo } from 'react';
 import ModelBase from 'App/ModelBase';
-import FieldSet from 'Components/FieldSet';
 import Label from 'Components/Label';
 import Button from 'Components/Link/Button';
 import ModalBody from 'Components/Modal/ModalBody';
 import ModalContent from 'Components/Modal/ModalContent';
 import ModalFooter from 'Components/Modal/ModalFooter';
 import ModalHeader from 'Components/Modal/ModalHeader';
+import ModalSection from 'Components/ModalSection';
 import { kinds } from 'Helpers/Props';
 import useSeries from 'Series/useSeries';
 import { useDownloadClientsWithIds } from 'Settings/DownloadClients/DownloadClients/useDownloadClients';
@@ -97,18 +97,20 @@ function TagDetailsModalContent({
       <ModalHeader>{translate('TagDetails', { label })}</ModalHeader>
 
       <ModalBody>
-        {!isTagUsed && <div>{translate('TagIsNotUsedAndCanBeDeleted')}</div>}
+        {isTagUsed ? null : (
+          <div>{translate('TagIsNotUsedAndCanBeDeleted')}</div>
+        )}
 
         {series.length ? (
-          <FieldSet legend={translate('Series')}>
+          <ModalSection title={translate('Series')}>
             {series.map((item) => {
               return <div key={item.id}>{item.title}</div>;
             })}
-          </FieldSet>
+          </ModalSection>
         ) : null}
 
         {delayProfiles.length ? (
-          <FieldSet legend={translate('DelayProfile')}>
+          <ModalSection title={translate('DelayProfile')}>
             {delayProfiles.map((item) => {
               const {
                 id,
@@ -130,27 +132,27 @@ function TagDetailsModalContent({
                 />
               );
             })}
-          </FieldSet>
+          </ModalSection>
         ) : null}
 
         {notifications.length ? (
-          <FieldSet legend={translate('Connections')}>
+          <ModalSection title={translate('Connections')}>
             {notifications.map((item) => {
               return <div key={item.id}>{item.name}</div>;
             })}
-          </FieldSet>
+          </ModalSection>
         ) : null}
 
         {importLists.length ? (
-          <FieldSet legend={translate('ImportLists')}>
+          <ModalSection title={translate('ImportLists')}>
             {importLists.map((item) => {
               return <div key={item.id}>{item.name}</div>;
             })}
-          </FieldSet>
+          </ModalSection>
         ) : null}
 
         {releaseProfiles.length ? (
-          <FieldSet legend={translate('ReleaseProfiles')}>
+          <ModalSection title={translate('ReleaseProfiles')}>
             {releaseProfiles.map((item) => {
               return (
                 <div key={item.id} className={styles.restriction}>
@@ -176,31 +178,31 @@ function TagDetailsModalContent({
                 </div>
               );
             })}
-          </FieldSet>
+          </ModalSection>
         ) : null}
 
         {indexers.length ? (
-          <FieldSet legend={translate('Indexers')}>
+          <ModalSection title={translate('Indexers')}>
             {indexers.map((item) => {
               return <div key={item.id}>{item.name}</div>;
             })}
-          </FieldSet>
+          </ModalSection>
         ) : null}
 
         {downloadClients.length ? (
-          <FieldSet legend={translate('DownloadClients')}>
+          <ModalSection title={translate('DownloadClients')}>
             {downloadClients.map((item) => {
               return <div key={item.id}>{item.name}</div>;
             })}
-          </FieldSet>
+          </ModalSection>
         ) : null}
 
         {autoTags.length ? (
-          <FieldSet legend={translate('AutoTagging')}>
+          <ModalSection title={translate('AutoTagging')}>
             {autoTags.map((item) => {
               return <div key={item.id}>{item.name}</div>;
             })}
-          </FieldSet>
+          </ModalSection>
         ) : null}
       </ModalBody>
 
